@@ -1,0 +1,841 @@
+<!DOCTYPE html><html lang="ar" dir="rtl" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cryptography Studio — استكشف عالم التشفير وفك التشفير</title>
+  <link rel="icon" type="image/png" href="data-encryption.png">
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#D2BBFF',
+        'on-primary': '#3F008E',
+        'primary-container': '#7C3AED',
+        'on-primary-container': '#EDE0FF',
+        'secondary': '#ADC6FF',
+        'on-secondary': '#002E6A',
+        'secondary-container': '#0566D9',
+        'on-secondary-container': '#E6ECFF',
+        'tertiary': '#FFB784',
+        'on-tertiary': '#4F2500',
+        'tertiary-container': '#A15100',
+        'on-tertiary-container': '#FFE0CD',
+        'error': '#FFB4AB',
+        'on-error': '#690005',
+        'error-container': '#93000A',
+        'on-error-container': '#FFDAD6',
+        'success': '#6EE7B7',
+        'on-success': '#064E3B',
+        'background': '#0D1322',
+        'on-background': '#DDE2F8',
+        'surface': '#0D1322',
+        'surface-dim': '#0D1322',
+        'surface-bright': '#33394A',
+        'surface-container-lowest': '#080E1D',
+        'surface-container-low': '#151B2B',
+        'surface-container': '#191F2F',
+        'surface-container-high': '#242A3A',
+        'surface-container-highest': '#2F3445',
+        'on-surface': '#DDE2F8',
+        'surface-variant': '#4A4455',
+        'on-surface-variant': '#CCC3D8',
+        'outline': '#958DA1',
+        'outline-variant': '#4A4455',
+        'inverse-surface': '#DDE2F8',
+        'inverse-on-surface': '#2A3040',
+        'inverse-primary': '#732EE4',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '56px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'headline': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'title': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'body': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'label': ['"IBM Plex Sans Arabic"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '54px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased selection:bg-primary-container selection:text-on-primary-container">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Header -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest/95 border-b border-outline-variant/40">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-md">
+        <!-- Brand Logo & Title -->
+        <a href="#top" class="flex items-center gap-gutter-sm group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+          <div class="w-11 h-11 rounded-md bg-surface-container-high border border-outline-variant/60 flex items-center justify-center overflow-hidden shrink-0 shadow-md transition-transform duration-state-change ease-state-change group-hover:scale-105">
+            <img src="data-encryption.png" alt="شعار Cryptography Studio" class="w-full h-full object-contain p-1">
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-on-surface tracking-tight" dir="ltr">Cryptography Studio</span>
+            
+          </div>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav aria-label="التنقل الرئيسي" class="hidden md:flex items-center gap-gutter-lg">
+          <a href="#workspace" class="font-label text-label-lg text-on-surface hover:text-primary transition-colors duration-state-change ease-state-change">مساحة العمل</a>
+          <a href="#algorithms" class="font-label text-label-lg text-on-surface-variant hover:text-primary transition-colors duration-state-change ease-state-change">الخوارزميات</a>
+          
+
+        <!-- Mobile Menu Toggle -->
+        <button id="mobile-menu-btn" type="button" aria-label="فتح قائمة التنقل" aria-expanded="false" aria-controls="mobile-nav" class="md:hidden inline-flex items-center justify-center w-10 h-10 rounded-sm bg-surface-container-high border border-outline-variant text-on-surface hover:border-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">menu</span>
+        </button>
+      </div>
+
+      <!-- Mobile Navigation Drawer -->
+      <nav id="mobile-nav" aria-label="قائمة الهاتف" class="hidden md:hidden border-t border-outline-variant/40 bg-surface-container-low px-gutter-md py-gutter-md">
+        <div class="flex flex-col gap-gutter-sm">
+          <a href="#workspace" class="font-label text-label-lg text-on-surface py-2 px-3 rounded-sm hover:bg-surface-container-high">مساحة العمل</a>
+          <a href="#algorithms" class="font-label text-label-lg text-on-surface-variant py-2 px-3 rounded-sm hover:bg-surface-container-high">الخوارزميات</a>
+          
+        </div>
+      </nav>
+    </header>
+
+    <main id="top" class="flex-1">
+      <!-- Hero Section (Compact so Workspace stays dominant) -->
+      <section class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl pt-gutter-xl pb-gutter-lg text-center flex flex-col items-center gap-gutter-md">
+       
+
+    
+      </section>
+
+      <!-- Cryptography Workspace (Dominant Focal Element) -->
+      <section id="workspace" aria-labelledby="workspace-heading" class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl pb-section">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-low border border-outline-variant/60 rounded-lg p-gutter-md md:p-gutter-xl shadow-2xl flex flex-col gap-gutter-lg">
+          <!-- Workspace Header & Mode Switcher -->
+          <header class="flex flex-col md:flex-row md:items-center justify-between gap-gutter-md pb-gutter-md border-b border-outline-variant/40">
+            <div class="flex items-center gap-gutter-sm">
+              <div class="w-10 h-10 rounded bg-primary-container/20 border border-primary/30 flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined text-headline-md" aria-hidden="true">enhanced_encryption</span>
+              </div>
+              <div class="flex flex-col">
+                <h2 id="workspace-heading" class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Cryptography Workspace</h2>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">اختر الوضع والخوارزمية وأدخل النص للتنفيذ الفوري</p>
+              </div>
+            </div>
+
+            <!-- Mode Toggle: Encryption / Decryption -->
+            <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" class="self-start md:self-auto">
+              <div role="tablist" aria-label="وضع العمل" class="inline-flex items-center p-1 rounded bg-surface-container-lowest border border-outline-variant/60 gap-1">
+                <button role="tab" id="mode-encrypt" type="button" aria-selected="true" tabindex="0" class="inline-flex items-center gap-gutter-sm px-gutter-md py-2 rounded-sm bg-gradient-to-l from-primary-container to-secondary-container text-on-primary-container font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock</span>
+                  <span data-design-text-token="label-lg">Encryption</span>
+                </button>
+                <button role="tab" id="mode-decrypt" type="button" aria-selected="false" tabindex="-1" class="inline-flex items-center gap-gutter-sm px-gutter-md py-2 rounded-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high font-label text-label-lg transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">lock_open</span>
+                  <span data-design-text-token="label-lg">Decryption</span>
+                </button>
+              </div>
+            </div>
+          </header>
+
+          <!-- Algorithm & Secret Key Controls -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+            <!-- Algorithm Selector -->
+            <label class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">خوارزمية التشفير</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined text-primary absolute right-3 pointer-events-none text-title-md" aria-hidden="true">memory</span>
+                <select id="algorithm-select" class="w-full rounded bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-md pr-10 pl-gutter-md py-2.5 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors duration-state-change ease-state-change">
+                  <option value="caesar">Caesar Cipher — تشفير قيصر (إزاحة)</option>
+                  <option value="monoalphabetic">Monoalphabetic — الاستبدال الأحادي</option>
+                  <option value="vigenere">Vigenère — تشفير فيجينير</option>
+                  <option value="railfence">Rail Fence — سياج السكة الحديدية</option>
+                  <option value="rsa">RSA — التشفير غير المتماثل (Web Crypto)</option>
+                  <option value="aes">AES — معيار التشفير المتقدم (AES-GCM)</option>
+                </select>
+              </div>
+              <span id="algorithm-hint" class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">خوارزمية كلاسيكية تعتمد على إزاحة الحروف بعدد ثابت.</span>
+            </label>
+
+            <!-- Optional Secret Key Input -->
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">المفتاح السري (اختياري)</span>
+              <div class="relative flex items-center">
+                <span class="material-symbols-outlined text-outline absolute right-3 pointer-events-none text-title-md" aria-hidden="true">key</span>
+                <input id="secret-key" type="text" dir="ltr" placeholder="3" class="w-full rounded bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-outline font-mono text-mono-md pr-10 pl-gutter-md py-2.5 focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors duration-state-change ease-state-change">
+              </div>
+              <span id="key-hint" class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">أدخل رقم الإزاحة (الافتراضي: 3)</span>
+            </label>
+          </div>
+
+          <!-- Input & Output Split -->
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
+            <!-- Input Area -->
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <label for="input-text" class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">النص المُدخل</label>
+                <span id="input-char-count" class="font-mono text-mono-sm text-on-surface-variant tabular-nums" dir="ltr">0 chars</span>
+              </div>
+              <textarea id="input-text" rows="7" placeholder="أدخل النص هنا لتشفيره أو فك تشفيره... (مثال: Cryptography Studio 2026)" class="w-full flex-1 rounded-md bg-surface-container-lowest border border-outline-variant text-on-surface placeholder:text-outline font-mono text-mono-md p-gutter-md resize-y focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-colors duration-state-change ease-state-change"></textarea>
+
+              <!-- Workspace Action Buttons -->
+              <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-xs">
+                <button id="execute-btn" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-gradient-to-l from-primary-container to-secondary-container text-on-primary-container font-label text-label-lg shadow-lg transition-transform duration-state-change ease-state-change hover:-translate-y-0.5 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:translate-y-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
+                  <span id="execute-btn-label" data-design-text-token="label-lg">تنفيذ التشفير</span>
+                </button>
+
+                <button id="clear-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-3 rounded bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-surface-container-highest hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete_outline</span>
+                  <span data-design-text-token="label-lg">مسح المدخلات</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Output Area -->
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-lg text-on-surface" data-design-text-token="label-lg">النتيجة المباشرة</span>
+                <span id="status-badge" class="font-mono text-mono-sm text-secondary px-2.5 py-0.5 rounded-full bg-secondary-container/20" dir="ltr">Ready</span>
+              </div>
+
+              <div class="relative h-72 flex flex-col rounded-md bg-surface-container-lowest border border-outline-variant p-gutter-md overflow-hidden">
+                <pre id="output-text" dir="auto" class="font-mono text-mono-md text-on-surface whitespace-pre-wrap break-all flex-1 min-h-0 overflow-y-auto pr-2">ستظهر النتيجة المشفرة أو المفكوكة هنا...</pre>
+
+                <div class="flex items-center justify-between gap-gutter-sm pt-gutter-md mt-gutter-md border-t border-outline-variant/30">
+                  <span id="output-meta" class="font-body text-label-sm text-on-surface-variant">جاهز للتنفيذ عبر المتصفح</span>
+                  <button id="copy-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-md py-2 rounded-sm bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-sm transition-colors duration-state-change ease-state-change hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary">
+                    <span class="material-symbols-outlined text-body-lg" aria-hidden="true">content_copy</span>
+                    <span id="copy-btn-label" data-design-text-token="label-sm">نسخ النتيجة</span>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Error / Educational Alert -->
+              <div id="workspace-alert" role="alert" class="hidden rounded-sm bg-error-container/40 border border-error/40 px-gutter-md py-2.5 flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-error text-title-md" aria-hidden="true">info</span>
+                <span id="workspace-alert-text" class="font-body text-body-md text-on-error-container"></span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- Algorithms Section -->
+      <section id="algorithms" aria-labelledby="algorithms-heading" class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl pb-section">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-gutter-md mb-gutter-lg">
+          <div class="flex flex-col gap-1">
+            <h2 id="algorithms-heading" class="font-headline text-headline-lg text-on-surface">الخوارزميات المدعومة</h2>
+            <p class="font-body text-body-md text-on-surface-variant max-w-2xl">
+              تعرّف على آلية عمل كل خوارزمية، واضغط على أي بطاقة لتحديدها وتجربتها فورًا في مساحة العمل.
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Card 1: Caesar Cipher -->
+          <div role="button" tabindex="0" data-algo="caesar" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="algo-card h-full bg-surface-container border border-outline-variant/50 rounded-md p-gutter-lg flex flex-col gap-gutter-sm transition-transform duration-state-change ease-state-change hover:-translate-y-1 hover:bg-surface-container-high hover:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div class="w-10 h-10 rounded bg-primary-container/20 border border-primary/30 flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">swap_horiz</span>
+              </div>
+              <span class="font-mono text-mono-sm text-secondary px-2.5 py-1 rounded-full bg-secondary-container/20" data-design-text-token="mono-sm">Classical</span>
+            </header>
+            <div class="flex flex-col gap-1">
+              <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Caesar Cipher</h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                تعتمد على إزاحة كل حرف في النص بمقدار عدد ثابت من الخانات في الأبجدية باستخدام مفتاح رقمي بسيط.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 2: Monoalphabetic -->
+          <div role="button" tabindex="0" data-algo="monoalphabetic" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="algo-card h-full bg-surface-container border border-outline-variant/50 rounded-md p-gutter-lg flex flex-col gap-gutter-sm transition-transform duration-state-change ease-state-change hover:-translate-y-1 hover:bg-surface-container-high hover:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div class="w-10 h-10 rounded bg-primary-container/20 border border-primary/30 flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">shuffle</span>
+              </div>
+              <span class="font-mono text-mono-sm text-secondary px-2.5 py-1 rounded-full bg-secondary-container/20" data-design-text-token="mono-sm">Substitution</span>
+            </header>
+            <div class="flex flex-col gap-1">
+              <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Monoalphabetic</h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                تستبدل كل حرف بحرف مقابل له وفق خريطة أبجدية مخصصة مشتقة من المفتاح السري دون تكرار.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 3: Vigenère -->
+          <div role="button" tabindex="0" data-algo="vigenere" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="algo-card h-full bg-surface-container border border-outline-variant/50 rounded-md p-gutter-lg flex flex-col gap-gutter-sm transition-transform duration-state-change ease-state-change hover:-translate-y-1 hover:bg-surface-container-high hover:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div class="w-10 h-10 rounded bg-primary-container/20 border border-primary/30 flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">grid_on</span>
+              </div>
+              <span class="font-mono text-mono-sm text-secondary px-2.5 py-1 rounded-full bg-secondary-container/20" data-design-text-token="mono-sm">Polyalphabetic</span>
+            </header>
+            <div class="flex flex-col gap-1">
+              <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Vigenère</h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                تشفير متعدد الأبجديات يكرر كلمة مفتاحية لتطبيق إزاحات مختلفة على كل حرف، مما يصعّب تحليل التكرار.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 4: Rail Fence -->
+          <div role="button" tabindex="0" data-algo="railfence" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="algo-card h-full bg-surface-container border border-outline-variant/50 rounded-md p-gutter-lg flex flex-col gap-gutter-sm transition-transform duration-state-change ease-state-change hover:-translate-y-1 hover:bg-surface-container-high hover:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div class="w-10 h-10 rounded bg-primary-container/20 border border-primary/30 flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">view_stream</span>
+              </div>
+              <span class="font-mono text-mono-sm text-secondary px-2.5 py-1 rounded-full bg-secondary-container/20" data-design-text-token="mono-sm">Transposition</span>
+            </header>
+            <div class="flex flex-col gap-1">
+              <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Rail Fence</h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                تكتب حروف النص بشكل متعرج عبر عدد محدد من المسارات ثم تُقرأ أفقيًا لإعادة ترتيب الحروف.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 5: RSA -->
+          <div role="button" tabindex="0" data-algo="rsa" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="algo-card h-full bg-surface-container border border-outline-variant/50 rounded-md p-gutter-lg flex flex-col gap-gutter-sm transition-transform duration-state-change ease-state-change hover:-translate-y-1 hover:bg-surface-container-high hover:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div class="w-10 h-10 rounded bg-primary-container/20 border border-primary/30 flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">vpn_key</span>
+              </div>
+              <span class="font-mono text-mono-sm text-secondary px-2.5 py-1 rounded-full bg-secondary-container/20" data-design-text-token="mono-sm">Asymmetric</span>
+            </header>
+            <div class="flex flex-col gap-1">
+              <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">RSA</h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                تشفير غير متماثل يستخدم مفتاحًا عامًا للتشفير ومفتاحًا خاصًا لفك التشفير عبر Web Crypto API.
+              </p>
+            </div>
+          </div>
+
+          <!-- Card 6: AES -->
+          <div role="button" tabindex="0" data-algo="aes" data-component-id="card-interactive-2" data-component-type="card" data-component-variant="interactive" class="algo-card h-full bg-surface-container border border-outline-variant/50 rounded-md p-gutter-lg flex flex-col gap-gutter-sm transition-transform duration-state-change ease-state-change hover:-translate-y-1 hover:bg-surface-container-high hover:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary cursor-pointer">
+            <header class="flex items-center justify-between gap-gutter-sm">
+              <div class="w-10 h-10 rounded bg-primary-container/20 border border-primary/30 flex items-center justify-center text-primary">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">shield_lock</span>
+              </div>
+              <span class="font-mono text-mono-sm text-secondary px-2.5 py-1 rounded-full bg-secondary-container/20" data-design-text-token="mono-sm">AES-GCM</span>
+            </header>
+            <div class="flex flex-col gap-1">
+              <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">AES</h3>
+              <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">
+                معيار التشفير المتقدم المتماثل (256-bit) لتأمين البيانات بكفاءة عالية وموثوقية معتمدة عالميًا.
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer id="about" class="bg-surface-container-lowest border-t border-outline-variant/40 mt-auto">
+      <div class="max-w-7xl mx-auto px-gutter-md md:px-gutter-xl py-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-md">
+        
+        <p class="font-body text-label-sm text-outline">
+          © 2026 Cryptography Studio. جميع الحقوق محفوظة.
+        </p>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    (function () {
+      const modeEncryptBtn = document.getElementById('mode-encrypt');
+      const modeDecryptBtn = document.getElementById('mode-decrypt');
+      const algoSelect = document.getElementById('algorithm-select');
+      const algoHint = document.getElementById('algorithm-hint');
+      const secretKeyInput = document.getElementById('secret-key');
+      const keyHint = document.getElementById('key-hint');
+      const inputText = document.getElementById('input-text');
+      const inputCharCount = document.getElementById('input-char-count');
+      const executeBtn = document.getElementById('execute-btn');
+      const executeBtnLabel = document.getElementById('execute-btn-label');
+      const clearBtn = document.getElementById('clear-btn');
+      const outputText = document.getElementById('output-text');
+      const outputMeta = document.getElementById('output-meta');
+      const statusBadge = document.getElementById('status-badge');
+      const copyBtn = document.getElementById('copy-btn');
+      const copyBtnLabel = document.getElementById('copy-btn-label');
+      const workspaceAlert = document.getElementById('workspace-alert');
+      const workspaceAlertText = document.getElementById('workspace-alert-text');
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileNav = document.getElementById('mobile-nav');
+      const algoCards = document.querySelectorAll('.algo-card');
+
+      let currentMode = 'encrypt';
+      let rsaKeyPair = null;
+
+      const ALGO_META = {
+        caesar: {
+          hint: 'خوارزمية كلاسيكية تعتمد على إزاحة الحروف بعدد ثابت.',
+          keyPlaceholder: '3',
+          keyHint: 'أدخل رقم الإزاحة (الافتراضي: 3)'
+        },
+        monoalphabetic: {
+          hint: 'استبدال أحادي يولّد أبجدية مخلوطة بناءً على المفتاح السري.',
+          keyPlaceholder: 'CRYPTOSTUDIO',
+          keyHint: 'أدخل كلمة مفتاحية باللاتينية (الافتراضي: CRYPTO)'
+        },
+        vigenere: {
+          hint: 'تشفير متعدد الأبجديات يعتمد على تكرار الكلمة المفتاحية.',
+          keyPlaceholder: 'SECURITY',
+          keyHint: 'أدخل كلمة مفتاحية باللاتينية (الافتراضي: KEY)'
+        },
+        railfence: {
+          hint: 'إعادة ترتيب الحروف عبر مسارات متعرجة (Zig-Zag).',
+          keyPlaceholder: '3',
+          keyHint: 'أدخل عدد المسارات أكبر من 1 (الافتراضي: 3)'
+        },
+        rsa: {
+          hint: 'تشفير غير متماثل عبر Web Crypto API (RSA-OAEP 2048-bit).',
+          keyPlaceholder: 'توليد تلقائي (RSA-OAEP)',
+          keyHint: 'يتم توليد زوج مفاتيح آمن تلقائيًا في الجلسة'
+        },
+        aes: {
+          hint: 'تشفير متماثل حديث (AES-GCM 256-bit) عبر Web Crypto API.',
+          keyPlaceholder: 'MySecretPassphrase',
+          keyHint: 'أدخل عبارة المرور السرية (الافتراضي: StudioSecretKey)'
+        }
+      };
+
+      mobileMenuBtn.addEventListener('click', function () {
+        const isHidden = mobileNav.classList.toggle('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+      });
+
+      function setMode(mode) {
+        currentMode = mode;
+        const activeClasses = ['bg-gradient-to-l', 'from-primary-container', 'to-secondary-container', 'text-on-primary-container'];
+        const inactiveClasses = ['text-on-surface-variant', 'hover:text-on-surface', 'hover:bg-surface-container-high'];
+
+        if (mode === 'encrypt') {
+          modeEncryptBtn.setAttribute('aria-selected', 'true');
+          modeEncryptBtn.setAttribute('tabindex', '0');
+          modeDecryptBtn.setAttribute('aria-selected', 'false');
+          modeDecryptBtn.setAttribute('tabindex', '-1');
+          activeClasses.forEach(c => modeEncryptBtn.classList.add(c));
+          inactiveClasses.forEach(c => modeEncryptBtn.classList.remove(c));
+          activeClasses.forEach(c => modeDecryptBtn.classList.remove(c));
+          inactiveClasses.forEach(c => modeDecryptBtn.classList.add(c));
+          executeBtnLabel.textContent = 'تنفيذ التشفير';
+        } else {
+          modeDecryptBtn.setAttribute('aria-selected', 'true');
+          modeDecryptBtn.setAttribute('tabindex', '0');
+          modeEncryptBtn.setAttribute('aria-selected', 'false');
+          modeEncryptBtn.setAttribute('tabindex', '-1');
+          activeClasses.forEach(c => modeDecryptBtn.classList.add(c));
+          inactiveClasses.forEach(c => modeDecryptBtn.classList.remove(c));
+          activeClasses.forEach(c => modeEncryptBtn.classList.remove(c));
+          inactiveClasses.forEach(c => modeEncryptBtn.classList.add(c));
+          executeBtnLabel.textContent = 'تنفيذ فك التشفير';
+        }
+        hideAlert();
+      }
+
+      modeEncryptBtn.addEventListener('click', function () { setMode('encrypt'); });
+      modeDecryptBtn.addEventListener('click', function () { setMode('decrypt'); });
+
+      function updateAlgoUI() {
+        const algo = algoSelect.value;
+        const meta = ALGO_META[algo];
+        algoHint.textContent = meta.hint;
+        secretKeyInput.placeholder = meta.keyPlaceholder;
+        keyHint.textContent = meta.keyHint;
+        secretKeyInput.disabled = (algo === 'rsa');
+        hideAlert();
+      }
+
+      algoSelect.addEventListener('change', updateAlgoUI);
+
+      inputText.addEventListener('input', function () {
+        inputCharCount.textContent = inputText.value.length + ' chars';
+      });
+
+      function showAlert(msg) {
+        workspaceAlertText.textContent = msg;
+        workspaceAlert.classList.remove('hidden');
+      }
+
+      function hideAlert() {
+        workspaceAlert.classList.add('hidden');
+      }
+
+      // Classical Ciphers
+      function caesarCipher(text, shift, decrypt) {
+        const s = ((decrypt ? -shift : shift) % 26 + 26) % 26;
+        return text.replace(/[a-zA-Z]/g, function (ch) {
+          const base = ch <= 'Z' ? 65 : 97;
+          return String.fromCharCode(((ch.charCodeAt(0) - base + s) % 26) + base);
+        });
+      }
+
+      function buildMonoAlphabet(key) {
+        const clean = (key || 'CRYPTO').toUpperCase().replace(/[^A-Z]/g, '');
+        let seen = {};
+        let result = '';
+        for (let ch of clean + 'ABCDEFGHIJKLMNOPQRSTUVWXYZ') {
+          if (!seen[ch]) {
+            seen[ch] = true;
+            result += ch;
+          }
+        }
+        return result;
+      }
+
+      function monoalphabeticCipher(text, key, decrypt) {
+        const plain = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        const cipher = buildMonoAlphabet(key);
+        return text.replace(/[a-zA-Z]/g, function (ch) {
+          const isLower = ch >= 'a';
+          const upper = ch.toUpperCase();
+          const idx = decrypt ? cipher.indexOf(upper) : plain.indexOf(upper);
+          const mapped = decrypt ? plain[idx] : cipher[idx];
+          return isLower ? mapped.toLowerCase() : mapped;
+        });
+      }
+
+      function vigenereCipher(text, key, decrypt) {
+        const cleanKey = (key || 'KEY').toUpperCase().replace(/[^A-Z]/g, '') || 'KEY';
+        let keyIndex = 0;
+        return text.replace(/[a-zA-Z]/g, function (ch) {
+          const isLower = ch >= 'a';
+          const base = isLower ? 97 : 65;
+          const shift = cleanKey.charCodeAt(keyIndex % cleanKey.length) - 65;
+          keyIndex++;
+          const offset = decrypt ? (26 - shift) : shift;
+          return String.fromCharCode(((ch.charCodeAt(0) - base + offset) % 26) + base);
+        });
+      }
+
+      function railFenceEncrypt(text, rails) {
+        if (rails <= 1 || rails >= text.length) return text;
+        const fence = Array.from({ length: rails }, () => []);
+        let rail = 0, dir = 1;
+        for (let ch of text) {
+          fence[rail].push(ch);
+          rail += dir;
+          if (rail === 0 || rail === rails - 1) dir *= -1;
+        }
+        return fence.flat().join('');
+      }
+
+      function railFenceDecrypt(text, rails) {
+        if (rails <= 1 || rails >= text.length) return text;
+        const pattern = [];
+        let rail = 0, dir = 1;
+        for (let i = 0; i < text.length; i++) {
+          pattern.push(rail);
+          rail += dir;
+          if (rail === 0 || rail === rails - 1) dir *= -1;
+        }
+        const counts = Array(rails).fill(0);
+        pattern.forEach(r => counts[r]++);
+        const railsArr = [];
+        let idx = 0;
+        for (let r = 0; r < rails; r++) {
+          railsArr.push(text.slice(idx, idx + counts[r]).split(''));
+          idx += counts[r];
+        }
+        return pattern.map(r => railsArr[r].shift()).join('');
+      }
+
+      // Web Crypto Helpers
+      function bufToBase64(buf) {
+        const bytes = new Uint8Array(buf);
+        let binary = '';
+        for (let i = 0; i < bytes.byteLength; i++) binary += String.fromCharCode(bytes[i]);
+        return btoa(binary);
+      }
+
+      function base64ToBuf(b64) {
+        const binary = atob(b64);
+        const bytes = new Uint8Array(binary.length);
+        for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+        return bytes.buffer;
+      }
+
+      async function deriveAesKey(passphrase, salt) {
+        const enc = new TextEncoder();
+        const keyMaterial = await crypto.subtle.importKey('raw', enc.encode(passphrase || 'StudioSecretKey'), 'PBKDF2', false, ['deriveKey']);
+        return crypto.subtle.deriveKey(
+          { name: 'PBKDF2', salt: salt, iterations: 100000, hash: 'SHA-256' },
+          keyMaterial,
+          { name: 'AES-GCM', length: 256 },
+          false,
+          ['encrypt', 'decrypt']
+        );
+      }
+
+      async function decryptWithAllAlgorithms(text, keyVal) {
+        const sections = [];
+
+        if (keyVal && !isNaN(parseInt(keyVal, 10))) {
+          const shift = parseInt(keyVal, 10);
+          sections.push('Caesar Cipher:\n' + caesarCipher(text, shift, true));
+        } else {
+          const candidates = [];
+          for (let shift = 1; shift < 26; shift++) {
+            candidates.push('Shift ' + shift + ': ' + caesarCipher(text, shift, true));
+          }
+          sections.push('Caesar Cipher (جميع الإزاحات):\n' + candidates.join('\n'));
+        }
+
+        sections.push('Monoalphabetic:\n' + monoalphabeticCipher(text, keyVal || 'CRYPTO', true));
+        sections.push('Vigenère:\n' + vigenereCipher(text, keyVal || 'KEY', true));
+
+        const rails = keyVal ? parseInt(keyVal, 10) : 3;
+        if (!isNaN(rails) && rails >= 2) {
+          sections.push('Rail Fence:\n' + railFenceDecrypt(text, rails));
+        } else {
+          sections.push('Rail Fence:\nخطأ: عدد المسارات غير صالح.');
+        }
+
+        try {
+          const combined = new Uint8Array(base64ToBuf(text.trim()));
+          if (combined.length < 29) throw new Error('Invalid AES payload');
+          const salt = combined.slice(0, 16);
+          const iv = combined.slice(16, 28);
+          const data = combined.slice(28);
+          const aesKey = await deriveAesKey(keyVal, salt);
+          const plainBuf = await crypto.subtle.decrypt(
+            { name: 'AES-GCM', iv: iv },
+            aesKey,
+            data
+          );
+          sections.push('AES-GCM:\n' + new TextDecoder().decode(plainBuf));
+        } catch (error) {
+          sections.push('AES-GCM:\nتعذر فك التشفير — تأكد من صيغة AES ونفس عبارة المرور.');
+        }
+
+        try {
+          if (!rsaKeyPair) {
+            rsaKeyPair = await crypto.subtle.generateKey(
+              { name: 'RSA-OAEP', modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: 'SHA-256' },
+              false,
+              ['encrypt', 'decrypt']
+            );
+          }
+          const decBuf = await crypto.subtle.decrypt(
+            { name: 'RSA-OAEP' },
+            rsaKeyPair.privateKey,
+            base64ToBuf(text.trim())
+          );
+          sections.push('RSA-OAEP:\n' + new TextDecoder().decode(decBuf));
+        } catch (error) {
+          sections.push('RSA-OAEP:\nتعذر فك التشفير — يستخدم RSA المفتاح الذي تم توليده في هذه الجلسة فقط.');
+        }
+
+        return sections.join('\n\n');
+      }
+
+      async function runOperation() {
+        hideAlert();
+        const text = inputText.value;
+        if (!text.trim()) {
+          showAlert('يرجى إدخال نص أولاً لتنفيذ العملية.');
+          return;
+        }
+
+        const algo = algoSelect.value;
+        const keyVal = secretKeyInput.value.trim();
+        const isDecrypt = currentMode === 'decrypt';
+
+        try {
+          if (isDecrypt) {
+            outputText.textContent = await decryptWithAllAlgorithms(text, keyVal);
+            outputMeta.textContent = 'نتائج فك التشفير عبر جميع الخوارزميات القابلة للعكس';
+            statusBadge.textContent = 'Decryption Results';
+            return;
+          }
+
+          let result = '';
+          let metaNote = '';
+
+          if (algo === 'caesar') {
+            const shift = keyVal ? parseInt(keyVal, 10) : 3;
+            if (isNaN(shift)) {
+              showAlert('يرجى إدخال رقم صحيح لقيمة الإزاحة في خوارزمية Caesar.');
+              return;
+            }
+            result = caesarCipher(text, shift, isDecrypt);
+            metaNote = 'Caesar Cipher • Shift: ' + shift;
+          } else if (algo === 'monoalphabetic') {
+            result = monoalphabeticCipher(text, keyVal || 'CRYPTO', isDecrypt);
+            metaNote = 'Monoalphabetic • Key: ' + (keyVal || 'CRYPTO');
+          } else if (algo === 'vigenere') {
+            result = vigenereCipher(text, keyVal || 'KEY', isDecrypt);
+            metaNote = 'Vigenère • Key: ' + (keyVal || 'KEY');
+          } else if (algo === 'railfence') {
+            const rails = keyVal ? parseInt(keyVal, 10) : 3;
+            if (isNaN(rails) || rails < 2) {
+              showAlert('يجب أن يكون عدد المسارات 2 على الأقل في Rail Fence.');
+              return;
+            }
+            result = isDecrypt ? railFenceDecrypt(text, rails) : railFenceEncrypt(text, rails);
+            metaNote = 'Rail Fence • Rails: ' + rails;
+          } else if (algo === 'aes') {
+            if (!isDecrypt) {
+              const salt = crypto.getRandomValues(new Uint8Array(16));
+              const iv = crypto.getRandomValues(new Uint8Array(12));
+              const key = await deriveAesKey(keyVal, salt);
+              const cipherBuf = await crypto.subtle.encrypt({ name: 'AES-GCM', iv: iv }, key, new TextEncoder().encode(text));
+              const combined = new Uint8Array(salt.length + iv.length + cipherBuf.byteLength);
+              combined.set(salt, 0);
+              combined.set(iv, salt.length);
+              combined.set(new Uint8Array(cipherBuf), salt.length + iv.length);
+              result = bufToBase64(combined.buffer);
+              metaNote = 'Web Crypto API • AES-GCM 256-bit (Base64)';
+            } else {
+              const combined = new Uint8Array(base64ToBuf(text.trim()));
+              if (combined.length < 29) throw new Error('Invalid AES payload');
+              const salt = combined.slice(0, 16);
+              const iv = combined.slice(16, 28);
+              const data = combined.slice(28);
+              const key = await deriveAesKey(keyVal, salt);
+              const plainBuf = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: iv }, key, data);
+              result = new TextDecoder().decode(plainBuf);
+              metaNote = 'Web Crypto API • AES-GCM Decrypted';
+            }
+          } else if (algo === 'rsa') {
+            if (!rsaKeyPair) {
+              rsaKeyPair = await crypto.subtle.generateKey(
+                { name: 'RSA-OAEP', modulusLength: 2048, publicExponent: new Uint8Array([1, 0, 1]), hash: 'SHA-256' },
+                false,
+                ['encrypt', 'decrypt']
+              );
+            }
+            if (!isDecrypt) {
+              const encBuf = await crypto.subtle.encrypt({ name: 'RSA-OAEP' }, rsaKeyPair.publicKey, new TextEncoder().encode(text));
+              result = bufToBase64(encBuf);
+              metaNote = 'Web Crypto API • RSA-OAEP 2048-bit';
+            } else {
+              const decBuf = await crypto.subtle.decrypt({ name: 'RSA-OAEP' }, rsaKeyPair.privateKey, base64ToBuf(text.trim()));
+              result = new TextDecoder().decode(decBuf);
+              metaNote = 'Web Crypto API • RSA-OAEP Decrypted';
+            }
+          }
+
+          outputText.textContent = result;
+          outputMeta.textContent = metaNote;
+          statusBadge.textContent = isDecrypt ? 'Decrypted' : 'Encrypted';
+        } catch (err) {
+          showAlert('تعذر تنفيذ العملية. تأكد من صحة النص المشفر والمفتاح المطابق.');
+          statusBadge.textContent = 'Error';
+        }
+      }
+
+      executeBtn.addEventListener('click', runOperation);
+
+      clearBtn.addEventListener('click', function () {
+        inputText.value = '';
+        secretKeyInput.value = '';
+        inputCharCount.textContent = '0 chars';
+        outputText.textContent = 'ستظهر النتيجة المشفرة أو المفكوكة هنا...';
+        outputMeta.textContent = 'جاهز للتنفيذ عبر المتصفح';
+        statusBadge.textContent = 'Ready';
+        hideAlert();
+      });
+
+      copyBtn.addEventListener('click', function () {
+        const val = outputText.textContent;
+        if (!val || val === 'ستظهر النتيجة المشفرة أو المفكوكة هنا...') return;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(val).catch(function () {});
+        }
+        copyBtnLabel.textContent = 'تم النسخ!';
+        setTimeout(function () {
+          copyBtnLabel.textContent = 'نسخ النتيجة';
+        }, 1600);
+      });
+
+      algoCards.forEach(function (card) {
+        function selectCard() {
+          algoSelect.value = card.getAttribute('data-algo');
+          updateAlgoUI();
+          document.getElementById('workspace').scrollIntoView({ behavior: 'smooth' });
+        }
+        card.addEventListener('click', selectCard);
+        card.addEventListener('keydown', function (e) {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            selectCard();
+          }
+        });
+      });
+
+      updateAlgoUI();
+    })();
+  </script>
+
+
+</body></html>

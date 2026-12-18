@@ -1,3 +1,31 @@
+let currentMode = 'encrypt';
+
+function setMode(mode) {
+    if (mode !== 'encrypt' && mode !== 'decrypt') return;
+
+    currentMode = mode;
+
+    const encryptButton = document.getElementById('mode-encrypt');
+    const decryptButton = document.getElementById('mode-decrypt');
+    const processLabel = document.getElementById('processLabel');
+
+    encryptButton.classList.toggle('active', mode === 'encrypt');
+    decryptButton.classList.toggle('active', mode === 'decrypt');
+
+    encryptButton.setAttribute('aria-pressed', String(mode === 'encrypt'));
+    decryptButton.setAttribute('aria-pressed', String(mode === 'decrypt'));
+
+    processLabel.textContent = mode === 'encrypt'
+        ? 'تنفيذ التشفير'
+        : 'تنفيذ فك التشفير';
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+    document.getElementById('mode-encrypt').addEventListener('click', () => setMode('encrypt'));
+    document.getElementById('mode-decrypt').addEventListener('click', () => setMode('decrypt'));
+    setMode('encrypt');
+});
+
 const EXPLANATIONS = {
     caesar: {
         en: "<strong>Caesar Cipher:</strong> A classical substitution technique where each letter in the plaintext is shifted a fixed number of positions down the alphabet.",
@@ -93,7 +121,7 @@ async function process() {
     const processButton = document.getElementById('processButton');
     const processLabel = document.getElementById('processLabel');
     const text = document.getElementById('inputText').value;
-    const isDecrypt = document.getElementById('modeSwitch').checked;
+    const isDecrypt = currentMode === 'decrypt';
     const hasKey = document.getElementById('keyToggle').checked;
     const userKey = document.getElementById('keyInput').value.trim();
 
@@ -169,7 +197,7 @@ async function process() {
     }
 
     processButton.disabled = false;
-    processLabel.textContent = 'تنفيذ العملية';
+    processLabel.textContent = currentMode === 'encrypt' ? 'تنفيذ التشفير' : 'تنفيذ فك التشفير';
 }
 
 function caesarShift(str, shift) {
